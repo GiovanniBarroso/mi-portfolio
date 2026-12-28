@@ -18,7 +18,7 @@ import { prefersReducedMotion } from '@/composables/motion'
 export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'theme'
-const THEME_COLOR: Record<Theme, string> = { light: '#ffffff', dark: '#09090b' }
+const THEME_COLOR: Record<Theme, string> = { light: '#ffffff', dark: '#151513' }
 
 const media = () => window.matchMedia('(prefers-color-scheme: dark)')
 const systemTheme = (): Theme => (media().matches ? 'dark' : 'light')

@@ -17,7 +17,7 @@ export const site = {
   /** Plazo de respuesta que se promete en Contacto */
   responseTime: '24–48 h',
   /**
-   * Disponibilidad. Con `open: false` desaparecen todas las insignias
+   * Disponibilidad. Con `open: false` desaparecen todos los avisos de
    * "Disponible para trabajar" del sitio de una vez.
    */
   availability: {

@@ -1,5 +1,5 @@
 <template>
-  <div class="pointer-events-none fixed inset-x-0 top-0 z-nav px-3 pt-3 sm:px-6" data-print="hide">
+  <div class="pointer-events-none fixed inset-x-0 top-0 z-nav" data-print="hide">
     <!-- Telón del menú móvil: cierra al tocar fuera y aísla el contenido -->
     <Transition name="fade">
       <div
@@ -13,29 +13,18 @@
     <nav
       ref="navRef"
       aria-label="Navegación principal"
-      class="pointer-events-auto mx-auto max-w-6xl rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300"
-      :class="
-        elevated || open
-          ? 'border-hair bg-surface/85 shadow-md backdrop-blur-xl'
-          : 'border-transparent bg-transparent'
-      "
+      class="pointer-events-auto border-b transition-[background-color,border-color] duration-200"
+      :class="elevated || open ? 'border-hair bg-bg' : 'border-transparent bg-transparent'"
     >
-      <div class="flex h-14 items-center justify-between gap-2 pl-3 pr-2 sm:pl-4 sm:pr-3">
+      <div class="shell flex h-[var(--nav-h)] items-center justify-between gap-2">
         <!-- Marca -->
         <RouterLink
           to="/"
-          class="group flex items-center gap-2.5 rounded-xl py-1 pr-2 text-sm font-bold tracking-tight"
+          class="py-2 text-lg font-bold text-fg [font-stretch:114%]"
           :aria-label="`${site.name}, inicio`"
           @click="close"
+          >{{ site.name }}</RouterLink
         >
-          <span
-            class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-solid text-[13px] font-black text-accent-on transition-transform duration-200 motion-safe:group-hover:-rotate-6"
-            aria-hidden="true"
-          >
-            G
-          </span>
-          <span class="hidden text-fg sm:inline" aria-hidden="true">{{ site.name }}</span>
-        </RouterLink>
 
         <!-- Enlaces de escritorio. A partir de md: por debajo no caben
              cinco secciones + controles sin apretujarse. -->
@@ -44,30 +33,23 @@
             <RouterLink
               :to="link.to"
               :aria-current="isActive(link.to) ? 'page' : undefined"
-              class="relative block rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200"
-              :class="
-                isActive(link.to)
-                  ? 'text-accent-text'
-                  : 'text-fg-muted hover:bg-surface-2 hover:text-fg'
-              "
+              class="relative block px-3 py-2 text-[15px] font-medium transition-colors duration-200"
+              :class="isActive(link.to) ? 'text-fg' : 'text-fg-muted hover:text-fg'"
             >
               {{ link.label }}
               <span
                 v-if="isActive(link.to)"
                 aria-hidden="true"
-                class="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent"
+                class="absolute inset-x-3 bottom-0.5 h-[3px] bg-accent"
               />
             </RouterLink>
           </li>
         </ul>
 
-        <div class="flex items-center gap-1">
-          <!-- Enlace de contacto directo: la acción que de verdad importa -->
-          <RouterLink to="/contact" class="btn btn-sm hidden lg:inline-flex">Hablemos</RouterLink>
-
+        <div class="-mr-3 flex items-center gap-1">
           <button
             type="button"
-            class="grid h-11 w-11 place-items-center rounded-xl text-fg-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg"
+            class="grid h-11 w-11 place-items-center rounded-lg text-fg-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg"
             aria-label="Modo oscuro"
             :aria-pressed="isDark"
             :title="isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
@@ -75,14 +57,14 @@
           >
             <Transition name="rotate-fade" mode="out-in">
               <AppIcon v-if="isDark" key="moon" name="moon" :size="5" />
-              <AppIcon v-else key="sun" name="sun" :size="5" class="text-amber-500" />
+              <AppIcon v-else key="sun" name="sun" :size="5" />
             </Transition>
           </button>
 
           <button
             ref="burgerRef"
             type="button"
-            class="grid h-11 w-11 place-items-center rounded-xl text-fg-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg md:hidden"
+            class="grid h-11 w-11 place-items-center rounded-lg text-fg-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg md:hidden"
             :aria-label="open ? 'Cerrar menú' : 'Abrir menú'"
             :aria-expanded="open"
             aria-controls="mobile-menu"
@@ -96,27 +78,23 @@
       <!-- Menú móvil -->
       <Transition name="nav-drop">
         <div v-if="open" id="mobile-menu" class="border-t border-hair md:hidden">
-          <ul class="flex flex-col gap-0.5 p-2">
+          <ul class="shell flex flex-col gap-0.5 py-3">
             <li v-for="link in navLinks" :key="link.to">
               <RouterLink
                 :to="link.to"
                 :aria-current="isActive(link.to) ? 'page' : undefined"
-                class="flex min-h-11 items-center justify-between rounded-xl px-3 text-sm font-medium transition-colors duration-200"
+                class="flex min-h-11 items-center justify-between text-lg font-medium transition-colors duration-200"
                 :class="
                   isActive(link.to)
-                    ? 'bg-accent/10 text-accent-text'
-                    : 'text-fg-muted hover:bg-surface-2 hover:text-fg'
+                    ? 'text-fg underline decoration-accent decoration-[3px] underline-offset-8'
+                    : 'text-fg-muted hover:text-fg'
                 "
                 @click="close"
               >
                 {{ link.label }}
-                <AppIcon v-if="isActive(link.to)" name="arrow-right" :size="4" />
               </RouterLink>
             </li>
           </ul>
-          <div class="p-2 pt-0">
-            <RouterLink to="/contact" class="btn w-full" @click="close">Hablemos</RouterLink>
-          </div>
         </div>
       </Transition>
     </nav>

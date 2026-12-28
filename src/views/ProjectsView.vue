@@ -1,23 +1,12 @@
 <template>
   <div class="page shell">
     <PageHeader
-      eyebrow="Portafolio"
       title="Proyectos"
-      subtitle="Productos en producción, proyectos académicos e infraestructura propia. Cada uno tiene su página con lo que hice y con qué."
-      as="h1"
-      title-id="projects-title"
-    >
-      <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-        <li v-for="s in summary" :key="s.label" class="flex items-center gap-2 text-sm">
-          <span class="h-2 w-2 rounded-full" :class="s.dot" aria-hidden="true" />
-          <span class="font-semibold tabular-nums text-fg">{{ s.value }}</span>
-          <span class="text-fg-muted">{{ s.label }}</span>
-        </li>
-      </ul>
-    </PageHeader>
+      subtitle="Lo que he construido y lo que mantengo. Cada uno tiene su página con lo que hice y con qué."
+    />
 
     <!-- ── Filtros ── -->
-    <section class="mt-16" aria-labelledby="filter-heading">
+    <section class="mt-12" aria-labelledby="filter-heading">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 id="filter-heading" class="label">Filtrar por tecnología</h2>
         <p class="text-sm text-fg-muted" role="status" aria-live="polite">
@@ -55,83 +44,39 @@
       </div>
     </section>
 
-    <!-- ── Sin filtro: destacados en grande + el resto en rejilla ── -->
-    <template v-if="!activeFilter">
-      <section class="mt-10" aria-labelledby="featured-heading">
-        <h2 id="featured-heading" class="sr-only">Proyectos destacados</h2>
-        <ul class="space-y-6">
-          <li v-for="(p, i) in featuredProjects" :key="p.slug" v-reveal>
-            <ProjectFeature :project="p" :index="i" :reverse="i % 2 === 1" :eager="i === 0" />
-          </li>
-        </ul>
-      </section>
-
-      <section class="mt-20" aria-labelledby="more-heading">
-        <h2 id="more-heading" class="text-fluid-lg font-bold tracking-tight text-fg">
-          Más proyectos
-        </h2>
-        <p class="mt-2 text-sm text-fg-muted">
-          Aplicaciones de escritorio y web, analítica self-hosted e infraestructura propia.
-        </p>
-        <!-- flex en vez de grid: si la última fila queda incompleta, se centra -->
-        <ul class="mt-8 flex flex-wrap justify-center gap-5">
-          <li
-            v-for="(p, i) in others"
-            :key="p.slug"
-            v-reveal="stagger(i)"
-            class="w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
-          >
-            <ProjectCard :project="p" />
-          </li>
-        </ul>
-      </section>
-    </template>
-
-    <!-- ── Con filtro: rejilla plana con todo lo que coincide ── -->
-    <section v-else class="mt-10" aria-labelledby="results-heading">
-      <h2 id="results-heading" class="sr-only">Proyectos con {{ activeFilter }}</h2>
-      <TransitionGroup
-        v-if="filtered.length"
-        name="grid"
-        tag="ul"
-        class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        <li v-for="p in filtered" :key="p.slug">
-          <ProjectCard :project="p" />
+    <section v-if="withShot.length" class="mt-14" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="sr-only">
+        {{ activeFilter ? `Proyectos con ${activeFilter}` : 'Todos los proyectos' }}
+      </h2>
+      <ul class="grid gap-x-10 gap-y-16 md:grid-cols-2">
+        <li v-for="(p, i) in withShot" :key="p.slug" :class="isLarge(i) && 'md:col-span-2'">
+          <ProjectCard :project="p" :large="isLarge(i)" :eager="i === 0" />
         </li>
-      </TransitionGroup>
-
-      <div v-else class="card-muted px-6 py-16 text-center">
-        <AppIcon name="search" :size="8" class="mx-auto text-fg-subtle" :stroke-width="1.25" />
-        <p class="mt-4 font-semibold text-fg">Nada por aquí</p>
-        <p class="mt-1 text-sm text-fg-muted">
-          Ningún proyecto publicado usa {{ activeFilter }} todavía.
-        </p>
-        <button type="button" class="btn-outline btn-sm mt-6" @click="setFilter(null)">
-          Ver todos los proyectos
-        </button>
-      </div>
+      </ul>
     </section>
 
-    <!-- ── CTA GitHub ── -->
-    <div
-      v-reveal
-      class="card-muted mt-20 flex flex-col items-center gap-5 px-6 py-12 text-center sm:px-10"
-    >
-      <AppIcon name="github" :size="8" class="text-fg-muted" />
-      <div>
-        <h2 class="text-fluid-lg font-bold tracking-tight text-fg">¿Quieres ver más?</h2>
-        <p class="measure mx-auto mt-2 text-sm leading-relaxed text-fg-muted">
-          En GitHub están los repositorios públicos, con experimentos, pruebas técnicas y el código
-          de este mismo portfolio.
-        </p>
-      </div>
-      <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer" class="btn">
-        <AppIcon name="github" :size="4" />
-        Ver perfil de GitHub
-        <span class="sr-only">(abre en una pestaña nueva)</span>
-      </a>
+    <section v-if="textOnly.length" class="mt-20" aria-labelledby="infra-heading">
+      <h2 id="infra-heading" class="mb-6 text-fluid-lg font-bold text-fg">
+        Infraestructura propia
+      </h2>
+      <ProjectList :items="textOnly" />
+    </section>
+
+    <div v-if="!filtered.length" class="mt-14 border-y border-hair py-14">
+      <p class="text-fluid-base font-semibold text-fg">
+        Ningún proyecto publicado usa {{ activeFilter }}.
+      </p>
+      <button type="button" class="btn-outline mt-5" @click="setFilter(null)">
+        Ver todos los proyectos
+      </button>
     </div>
+
+    <p class="mt-16 text-fg-muted">
+      Más código, pruebas y experimentos en
+      <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer" class="link"
+        >mi perfil de GitHub<span class="sr-only"> (abre en una pestaña nueva)</span></a
+      >.
+    </p>
   </div>
 </template>
 
@@ -139,16 +84,12 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ProjectCard from '@/components/common/ProjectCard.vue'
-import ProjectFeature from '@/components/common/ProjectFeature.vue'
+import ProjectList from '@/components/common/ProjectList.vue'
 import PageHeader from '@/components/common/PageHeader.vue'
-import AppIcon from '@/components/common/AppIcon.vue'
 import { projects } from '@/data/projects'
 import { GITHUB_URL } from '@/data/social'
-import { counts } from '@/data/stats'
-import { featuredProjects, isFeatured, projectsUsing, techUsage } from '@/utils/project'
+import { projectsUsing, techUsage } from '@/utils/project'
 import { useSeo } from '@/composables/useSeo'
-import { stagger } from '@/composables/motion'
-import { vReveal } from '@/directives/reveal'
 import { PAGES } from '@/config/seo'
 
 useSeo(PAGES.projects)
@@ -170,14 +111,6 @@ function setFilter(tech: string | null) {
   router.replace({ query: tech ? { tech } : {} })
 }
 
-const summary = [
-  { label: 'proyectos', value: counts.projects, dot: 'bg-accent' },
-  { label: 'en producción', value: counts.inProduction, dot: 'bg-ok' },
-  { label: 'con código abierto', value: counts.openSource, dot: 'bg-violet2' },
-]
-
-const others = projects.filter((p) => !isFeatured(p))
-
 /**
  * Sólo se ofrecen como filtro las tecnologías presentes en 2+ proyectos:
  * filtrar por una usada una sola vez equivale a mostrar ese proyecto suelto.
@@ -192,23 +125,8 @@ const filters = (() => {
 })()
 
 const filtered = computed(() => (activeFilter.value ? projectsUsing(activeFilter.value) : projects))
+const withShot = computed(() => filtered.value.filter((p) => p.image))
+const textOnly = computed(() => filtered.value.filter((p) => !p.image))
+/** El primero va a todo el ancho mientras no se filtre */
+const isLarge = (i: number) => i === 0 && !activeFilter.value
 </script>
-
-<style scoped>
-/* Las que salen se ocultan de inmediato y las que quedan se reacomodan
-   con `grid-move`. Sacarlas del flujo con position:absolute dentro de una
-   rejilla las mandaba a la esquina del contenedor a mitad de animación. */
-.grid-move,
-.grid-enter-active {
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-.grid-leave-active {
-  display: none;
-}
-.grid-enter-from {
-  opacity: 0;
-  transform: scale(0.97);
-}
-</style>

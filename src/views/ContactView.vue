@@ -1,49 +1,23 @@
 <template>
-  <div class="page shell shell-narrow">
+  <div class="page shell">
     <PageHeader
-      eyebrow="Hablemos"
       title="Contacto"
       :subtitle="`¿Tienes un proyecto, una vacante o una duda técnica? Escríbeme y te respondo en ${site.responseTime}.`"
-      as="h1"
-      title-id="contact-title"
     />
 
-    <div class="mt-14 grid items-start gap-6 md:grid-cols-5">
+    <div class="mt-14 grid items-start gap-x-16 gap-y-14 md:grid-cols-[1fr_1.6fr]">
       <!-- ══════════ Email directo ══════════ -->
-      <section
-        v-reveal
-        class="card space-y-6 p-6 md:sticky md:top-[calc(var(--nav-h)+1.5rem)] md:col-span-2"
-        aria-labelledby="email-title"
-      >
-        <div
-          v-if="site.availability.open"
-          class="flex items-center gap-3 rounded-xl border border-ok/30 bg-ok/10 p-4 text-ok-text"
-        >
-          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-            <span
-              class="absolute inline-flex h-full w-full rounded-full bg-ok opacity-60 motion-safe:animate-ping"
-            />
-            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-ok" />
-          </span>
-          <div>
-            <p class="text-sm font-semibold">{{ site.availability.label }}</p>
-            <p class="text-xs">{{ site.availability.detail }}</p>
-          </div>
-        </div>
-
+      <section class="space-y-9" aria-labelledby="email-title">
         <div>
           <h2 id="email-title" class="label">Email directo</h2>
           <!-- La dirección se parte en vez de truncarse: un correo cortado
                con puntos suspensivos no se puede leer ni transcribir. -->
-          <a
-            :href="`mailto:${site.email}`"
-            class="mt-3 block break-all rounded-xl border border-hair bg-surface-2 px-3 py-2.5 text-sm font-medium text-fg transition-colors duration-200 hover:border-accent hover:text-accent-text"
-          >
+          <a :href="`mailto:${site.email}`" class="link mt-2 inline-block break-all text-lg">
             {{ site.email }}
           </a>
           <button
             type="button"
-            class="btn-outline btn-sm mt-2 w-full"
+            class="btn-outline btn-sm mt-4 flex"
             :class="copied.email && '!border-ok !text-ok-text'"
             @click="copy(site.email, 'email')"
           >
@@ -62,55 +36,35 @@
           </p>
         </div>
 
-        <ul class="space-y-3 border-t border-hair pt-5 text-sm text-fg-muted">
-          <li class="flex items-center gap-3">
-            <AppIcon name="clock" :size="4" />
-            <span>
-              Respuesta en <strong class="font-semibold text-fg">{{ site.responseTime }}</strong>
-            </span>
-          </li>
-          <li class="flex items-center gap-3">
-            <AppIcon name="location" :size="4" />
-            <span>{{ site.city }} · {{ site.workMode.toLowerCase() }}</span>
-          </li>
-        </ul>
+        <div v-if="site.availability.open">
+          <h2 class="label">Disponibilidad</h2>
+          <Availability detail class="mt-2" />
+          <p class="text-fg-muted">{{ site.workMode }}, desde {{ site.city }}</p>
+        </div>
 
         <div>
           <h2 class="label">También en</h2>
-          <ul class="mt-3 space-y-2">
+          <ul class="mt-2 flex gap-6">
             <li v-for="link in profiles" :key="link.label">
               <a
                 :href="link.href"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex min-h-11 items-center gap-3 rounded-xl border border-hair px-3 transition-colors duration-200 hover:border-accent"
+                class="link inline-flex min-h-11 items-center"
+                >{{ link.label }}<span class="sr-only"> (abre en una pestaña nueva)</span></a
               >
-                <AppIcon
-                  :name="link.icon"
-                  :size="4"
-                  class="text-fg-muted group-hover:text-accent-text"
-                />
-                <span class="min-w-0 flex-1">
-                  <span class="block text-sm font-semibold text-fg group-hover:text-accent-text">
-                    {{ link.label }}
-                  </span>
-                  <span class="block truncate text-xs text-fg-muted">{{ link.handle }}</span>
-                </span>
-                <AppIcon name="arrow-up-right" :size="4" class="text-fg-subtle" />
-                <span class="sr-only">(abre en una pestaña nueva)</span>
-              </a>
             </li>
           </ul>
         </div>
       </section>
 
       <!-- ══════════ Formulario ══════════ -->
-      <div v-reveal="80" class="space-y-6 md:col-span-3">
+      <div>
         <section class="card p-6 sm:p-8" aria-labelledby="form-title">
           <h2 id="form-title" class="text-lg font-bold text-fg">Escríbeme</h2>
           <p class="mt-1.5 text-sm text-fg-muted">
-            Rellena lo básico y se abrirá tu programa de correo con el mensaje preparado. Sin
-            formularios que se pierden ni datos guardados en ningún servidor.
+            Al enviarlo se abre tu programa de correo con el mensaje ya escrito. Esta web no guarda
+            nada.
           </p>
 
           <form class="mt-6 space-y-5" novalidate @submit.prevent="submit">
@@ -179,25 +133,6 @@
             </div>
           </form>
         </section>
-
-        <!-- Expectativas: qué pasa después de escribir -->
-        <section class="card-muted p-6" aria-labelledby="next-title">
-          <h2 id="next-title" class="flex items-center gap-2.5 text-sm font-semibold text-fg">
-            <AppIcon name="chat" :size="4" class="text-accent-text" />
-            Qué pasa cuando escribes
-          </h2>
-          <ol class="mt-4 space-y-3">
-            <li v-for="(step, i) in expectations" :key="step" class="flex gap-3">
-              <span
-                class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-surface text-[11px] font-bold tabular-nums text-fg-muted"
-                aria-hidden="true"
-              >
-                {{ i + 1 }}
-              </span>
-              <span class="text-[13px] leading-relaxed text-fg-muted">{{ step }}</span>
-            </li>
-          </ol>
-        </section>
       </div>
     </div>
   </div>
@@ -206,10 +141,10 @@
 <script setup lang="ts">
 import { nextTick, reactive } from 'vue'
 import PageHeader from '@/components/common/PageHeader.vue'
+import Availability from '@/components/common/Availability.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { useSeo } from '@/composables/useSeo'
 import { useClipboard } from '@/composables/useClipboard'
-import { vReveal } from '@/directives/reveal'
 import { site } from '@/data/site'
 import { socialLinks } from '@/data/social'
 import { PAGES } from '@/config/seo'
@@ -248,12 +183,6 @@ async function submit(e: Event) {
   const body = `${form.message}\n\n— ${form.name}`
   window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
-
-const expectations = [
-  `Te confirmo que lo he recibido en un plazo de ${site.responseTime}.`,
-  'Si encaja, te propongo una llamada corta para entender el alcance.',
-  'Te mando una estimación honesta de tiempo, no una cifra inflada.',
-]
 
 const { copied, failed, copy } = useClipboard()
 </script>

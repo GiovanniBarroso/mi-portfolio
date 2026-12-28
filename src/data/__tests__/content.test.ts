@@ -1,10 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { FEATURED_SLUGS, projects } from '@/data/projects'
 import { skillCategories } from '@/data/skills'
-import { stats, counts } from '@/data/stats'
 import { featuredProjects, projectNeighbors, projectStatus, techUsage } from '@/utils/project'
 import { techFamily } from '@/utils/tech'
 
@@ -29,26 +28,21 @@ describe('proyectos', () => {
     for (const url of [p.demoUrl, p.repoUrl]) if (url) expect(url).toMatch(/^https:\/\//)
   })
 
-  it.each(projects.map((p) => [p.slug, p] as const))(
-    '%s: la captura existe y es un WebP de verdad',
-    (_slug, p) => {
-      const file = `${publicDir}resources/${p.image}`
-      expect(existsSync(file), file).toBe(true)
-      const header = readFileSync(file).subarray(0, 12).toString('latin1')
-      expect(header.startsWith('RIFF') && header.endsWith('WEBP'), `${p.image} no es WebP`).toBe(
-        true
-      )
-    }
-  )
+  const images = projects.flatMap((p) => [
+    ...(p.image ? [[p.image, 1920, 1280] as const] : []),
+    ...(p.mobileImage ? [[p.mobileImage, 780, 1688] as const] : []),
+  ])
+  it.each(images)('%s: existe, es WebP y mide %i×%i', async (image, w, h) => {
+    // Si falla: `pnpm capture` la vuelve a sacar de la web del proyecto
+    const file = `${publicDir}resources/${image}`
+    expect(existsSync(file), file).toBe(true)
+    const { width, height, format } = await sharp(file).metadata()
+    expect([format, width, height]).toEqual(['webp', w, h])
+  })
 
-  it.each(projects.map((p) => [p.slug, p] as const))(
-    '%s: la captura mide 1280×853 (3:2), como esperan tarjetas y detalle',
-    async (_slug, p) => {
-      // Si falla: `pnpm images:optimize` la recorta y redimensiona
-      const { width, height } = await sharp(`${publicDir}resources/${p.image}`).metadata()
-      expect([width, height]).toEqual([1280, 853])
-    }
-  )
+  it('no quedan capturas huérfanas en public/resources', () => {
+    expect(readdirSync(`${publicDir}resources`).sort()).toEqual(images.map(([f]) => f).sort())
+  })
 
   it.each(projects.map((p) => [p.slug] as const))('%s: tiene imagen Open Graph', (slug) => {
     // Si falla: `pnpm og` regenera las imágenes de public/og/
@@ -58,16 +52,17 @@ describe('proyectos', () => {
   it('los destacados existen y no se repiten', () => {
     expect(new Set(FEATURED_SLUGS).size).toBe(FEATURED_SLUGS.length)
     expect(featuredProjects.map((p) => p.slug)).toEqual([...FEATURED_SLUGS])
+    for (const p of featuredProjects) expect(p.image, `${p.slug} necesita captura`).toBeTruthy()
   })
 
   it('el estado se deduce de los enlaces salvo excepción explícita', () => {
-    const fastfix = projects.find((p) => p.slug === 'fastfix')!
-    expect(projectStatus(fastfix)).toBe('not-deployed')
-    expect(projectStatus({ ...fastfix, status: undefined })).toBe('open-source')
-    expect(projectStatus({ ...fastfix, status: undefined, repoUrl: null })).toBe('private')
-    expect(projectStatus({ ...fastfix, status: undefined, demoUrl: 'https://x.dev' })).toBe(
+    const p = { ...projects[0], status: undefined, demoUrl: null, repoUrl: null }
+    expect(projectStatus(p)).toBe('private')
+    expect(projectStatus({ ...p, repoUrl: 'https://x.dev' })).toBe('open-source')
+    expect(projectStatus({ ...p, repoUrl: 'https://x.dev', demoUrl: 'https://x.dev' })).toBe(
       'production'
     )
+    expect(projectStatus({ ...p, repoUrl: 'https://x.dev', status: 'personal' })).toBe('personal')
   })
 
   it('anterior/siguiente da la vuelta a la lista', () => {
@@ -113,13 +108,5 @@ describe('skills', () => {
     for (const s of ['TypeScript', 'Next.js', 'Supabase', 'Vue 3', 'Tailwind CSS', 'PWA']) {
       expect(usage.get(techFamily(s)), s).toBeGreaterThan(0)
     }
-  })
-})
-
-describe('cifras', () => {
-  it('salen de los datos', () => {
-    expect(counts.projects).toBe(projects.length)
-    expect(stats.find((s) => s.label === 'Proyectos')?.value).toBe(String(projects.length))
-    expect(counts.inProduction).toBe(projects.filter((p) => p.demoUrl && !p.status).length)
   })
 })

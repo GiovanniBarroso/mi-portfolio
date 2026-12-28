@@ -17,50 +17,38 @@
 
   /* ── Superficies ── */
   --bg: #ffffff;
-  --bg-subtle: #fafafa;
+  --bg-subtle: #f5f5f2;
   --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-hover: #fafafa;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --surface-2: #f0f0ec;
+  --surface-hover: #f5f5f2;
+  --border: #deded8;
+  --border-strong: #b9b9b0;
 
   /* ── Texto (todos ≥ 4.5:1 sobre --bg y --surface-2) ── */
-  --fg: #18181b; /* 17.7:1 */
-  --fg-muted: #52525b; /* 7.7:1 */
-  --fg-subtle: #6b6b74; /* 5.3:1 sobre blanco · 4.8:1 sobre --surface-2 (antes 4.4) */
+  --fg: #171714;
+  --fg-muted: #51514b;
+  --fg-subtle: #64645d;
 
-  /* ── Acento ──
-     `--accent` es decorativo (bordes, glows, fondos translúcidos).
-     `--accent-text` es el único válido para texto.
-     `--accent-solid` + `--accent-on` es el par del botón primario. */
-  --accent: #0ea5e9;
-  --accent-text: #0369a1; /* 5.9:1 sobre blanco */
-  --accent-solid: #0369a1;
-  --accent-on: #ffffff; /* 5.9:1 sobre --accent-solid */
-  --accent-soft: rgb(14 165 233 / 0.1);
-  --accent-ring: rgb(14 165 233 / 0.45);
-
-  /* ── Acento secundario (violeta) ── */
-  --accent-2: #8b5cf6;
-  --accent-2-text: #6d28d9; /* 7.1:1 sobre blanco */
+  /* ── Acento: albero, la arena de la Feria y de la Maestranza ──
+     `--accent` es decorativo y fondo del botón primario (con --accent-on).
+     `--accent-text` es el único válido para texto. */
+  --accent: #f2b632;
+  --accent-text: #7a5000;
+  --accent-solid: #f2b632;
+  --accent-on: #1c1503;
+  --accent-soft: rgb(242 182 50 / 0.18);
+  --accent-ring: rgb(200 140 10 / 0.45);
 
   /* ── Estado ── */
-  --ok: #10b981;
-  --ok-text: #047857; /* 5.5:1 sobre blanco */
-  --warn: #f59e0b;
-  --warn-text: #b45309; /* 5.0:1 sobre blanco */
+  --ok: #16a34a;
+  --ok-text: #14713a;
 
-  /* ── Elevación ── */
-  --elev-sm: 0 1px 2px rgb(9 9 11 / 0.05);
-  --elev-md: 0 4px 16px -4px rgb(9 9 11 / 0.08);
-  --elev-lg: 0 16px 40px -12px rgb(9 9 11 / 0.16);
-  --elev-accent: 0 8px 24px -8px rgb(3 105 161 / 0.4);
+  /* ── Elevación: sólo para lo que flota de verdad ── */
+  --elev-md: 0 4px 16px -4px rgb(23 23 20 / 0.1);
+  --elev-lg: 0 18px 44px -16px rgb(23 23 20 / 0.35);
 
   /* ── Movimiento ── */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* ── Compatibilidad con LampHero ── */
-  --page-bg: var(--bg);
 
   /* ── Layout ── */
   --nav-h: 4.25rem;
@@ -72,49 +60,38 @@
   --step-2: clamp(1.25rem, 1.14rem + 0.55vw, 1.625rem);
   --step-3: clamp(1.5rem, 1.3rem + 1vw, 2.125rem);
   --step-4: clamp(1.875rem, 1.5rem + 1.87vw, 3rem);
-  --step-5: clamp(2.375rem, 1.7rem + 3.37vw, 4.25rem);
+  --step-5: clamp(2.375rem, 1.6rem + 3.9vw, 4.5rem);
 }
 
 .dark {
   color-scheme: dark;
 
-  --bg: #09090b;
-  --bg-subtle: #0c0c0f;
-  --surface: #111114;
-  --surface-2: #18181b;
-  --surface-hover: #1c1c20;
-  --border: #26262b;
-  --border-strong: #3f3f46;
+  --bg: #151513;
+  --bg-subtle: #1b1b18;
+  --surface: #1d1d1a;
+  --surface-2: #262622;
+  --surface-hover: #262622;
+  --border: #33332e;
+  --border-strong: #57574f;
 
-  --fg: #fafafa; /* 19.1:1 */
-  --fg-muted: #a1a1aa; /* 7.8:1 · 6.9:1 sobre --surface-2 */
-  --fg-subtle: #8b8b94; /* 5.9:1 · 5.3:1 sobre --surface-2 */
+  --fg: #f4f4ef;
+  --fg-muted: #b5b5ab;
+  --fg-subtle: #98988e;
 
-  --accent: #38bdf8;
-  --accent-text: #38bdf8; /* 9.3:1 sobre #09090b */
-  --accent-solid: #38bdf8;
-  --accent-on: #082f49; /* 6.5:1 sobre --accent-solid */
-  --accent-soft: rgb(56 189 248 / 0.12);
-  --accent-ring: rgb(56 189 248 / 0.5);
+  --accent-text: #f5c451;
+  --accent-ring: rgb(242 182 50 / 0.5);
 
-  --accent-2: #a78bfa;
-  --accent-2-text: #c4b5fd;
+  --ok: #4ade80;
+  --ok-text: #6ee7a0;
 
-  --ok: #34d399;
-  --ok-text: #34d399;
-  --warn: #fbbf24;
-  --warn-text: #fbbf24;
-
-  --elev-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --elev-md: 0 4px 16px -4px rgb(0 0 0 / 0.5);
-  --elev-lg: 0 16px 40px -12px rgb(0 0 0 / 0.65);
-  --elev-accent: 0 8px 24px -8px rgb(56 189 248 / 0.35);
+  --elev-lg: 0 18px 44px -16px rgb(0 0 0 / 0.8);
 }
 
 /* Las utilidades de Tailwind apuntan a los tokens: `bg-surface`,
    `text-fg-muted`, `border-hair`… cambian solas con el tema. */
 @theme inline {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
@@ -130,12 +107,8 @@
   --color-accent-text: var(--accent-text);
   --color-accent-solid: var(--accent-solid);
   --color-accent-on: var(--accent-on);
-  --color-violet2: var(--accent-2);
-  --color-violet2-text: var(--accent-2-text);
   --color-ok: var(--ok);
   --color-ok-text: var(--ok-text);
-  --color-warn: var(--warn);
-  --color-warn-text: var(--warn-text);
 
   --text-fluid-xs: var(--step--1);
   --text-fluid-sm: var(--step-0);
@@ -145,10 +118,8 @@
   --text-fluid-2xl: var(--step-4);
   --text-fluid-3xl: var(--step-5);
 
-  --shadow-sm: var(--elev-sm);
   --shadow-md: var(--elev-md);
   --shadow-lg: var(--elev-lg);
-  --shadow-accent: var(--elev-accent);
 }
 
 /* Escala de z-index explícita: 10 contenido, 20 sticky,
@@ -166,19 +137,14 @@
    BASE
    ═══════════════════════════════════════════════════════════════ */
 
+/* Archivo variable (peso y ancho), recortada a latín. Los titulares usan el
+   eje de ancho: es lo que les da carácter sin cargar una segunda fuente. */
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter/InterVariable.woff2') format('woff2-variations');
+  font-family: 'Archivo';
+  src: url('/fonts/archivo/ArchivoVariable.woff2') format('woff2-variations');
   font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter/InterVariable-Italic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -203,20 +169,23 @@
     font-family: var(--font-sans);
     font-size: var(--step-0);
     line-height: 1.65;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  /* Titulares: tracking negativo — el aire correcto a cada tamaño */
+  /* Titulares */
   h1,
   h2,
   h3,
   h4 {
     line-height: 1.12;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-stretch: 114%;
   }
 
   p,
@@ -295,52 +264,37 @@
     padding-bottom: clamp(4rem, 8vw, 7rem);
   }
 
-  /* ── Superficies ── */
+  /* ── Superficie: sólo donde agrupar aporta algo (formulario, ficha) ── */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 1rem;
-    box-shadow: var(--elev-sm);
-    transition:
-      border-color 0.2s ease,
-      box-shadow 0.25s ease,
-      background-color 0.2s ease,
-      translate 0.25s var(--ease-out);
+    border-radius: 0.75rem;
   }
 
-  /* Sólo para tarjetas realmente interactivas (enlace o botón) */
-  .card-interactive {
-    cursor: pointer;
-  }
-  .card-interactive:hover {
-    border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
-    box-shadow: var(--elev-lg);
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .card-interactive:hover {
-      translate: 0 -2px;
-    }
-  }
-  .card-interactive:focus-within {
-    border-color: var(--accent);
-  }
-
-  /* En oscuro, un filo de luz arriba da profundidad a las tarjetas */
-  .dark .card {
-    box-shadow:
-      var(--elev-sm),
-      inset 0 1px 0 rgb(255 255 255 / 0.05);
-  }
-  .dark .card-interactive:hover {
-    box-shadow:
-      var(--elev-lg),
-      inset 0 1px 0 rgb(255 255 255 / 0.07);
-  }
-
-  .card-muted {
+  /* ── Captura de un proyecto ── */
+  .shot {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: top;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: 0.75rem;
+  }
+
+  /* ── Enlace de texto ── */
+  .link {
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 
   /* ── Botones. Alto mínimo 44px = objetivo táctil accesible ── */
@@ -353,8 +307,8 @@
     gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0.625rem 1.25rem;
-    border-radius: 0.75rem;
-    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
@@ -377,7 +331,6 @@
     background: var(--accent-solid);
     color: var(--accent-on);
     border: 1px solid transparent;
-    box-shadow: var(--elev-accent);
   }
   .btn:hover {
     background: color-mix(in oklab, var(--accent-solid) 88%, var(--fg));
@@ -426,60 +379,13 @@
     }
   }
 
-  /* ── Píldoras y etiquetas ── */
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.25rem 0.625rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--fg-muted);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  .tag-sm {
-    padding: 0.125rem 0.5rem;
-    font-size: 0.6875rem;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent-text);
-  }
-
-  /* Etiqueta de sección pequeña (gris), para subtítulos de bloque */
+  /* Etiqueta de bloque */
   .label {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--fg-subtle);
-  }
-
-  /* Insignia de estado. Fondo sólido para que se lea sobre cualquier
-     captura, clara u oscura; el color sólo vive en el punto. */
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.25rem 0.625rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: color-mix(in oklab, var(--surface) 94%, transparent);
-    color: var(--fg);
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    line-height: 1.4;
-    box-shadow: var(--elev-md);
-    backdrop-filter: blur(8px);
+    letter-spacing: 0;
+    font-stretch: 100%;
+    color: var(--fg-subtle);
   }
 
   /* Chip de filtro — objetivo táctil y estado activo no sólo por color */
@@ -598,75 +504,18 @@
   .measure-tight {
     max-width: 48ch;
   }
-
-  .mask-fade-x {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-
-  /* Textura de puntos para bloques destacados */
-  .dot-grid {
-    background-image: radial-gradient(
-      circle,
-      color-mix(in oklab, var(--accent) 30%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
-  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   APARICIÓN AL HACER SCROLL (directiva v-reveal)
-   El estado oculto sólo existe mientras la directiva lo pone; cuando
-   termina la transición se retiran las clases y el elemento recupera
-   sus propias transiciones (hover de tarjetas, etc.).
-   ═══════════════════════════════════════════════════════════════ */
-
-.reveal {
-  opacity: 0;
-  translate: 0 18px;
-  transition:
-    opacity 0.55s var(--ease-out) var(--reveal-delay, 0ms),
-    translate 0.6s var(--ease-out) var(--reveal-delay, 0ms);
-}
-.reveal-fade {
-  translate: none;
-}
-.reveal.is-revealed {
-  opacity: 1;
-  translate: none;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   IMPRESIÓN Y PDF
-   Al imprimir no hay scroll: lo que aún no había aparecido saldría en
-   blanco. Todo visible, sin navbar ni botones flotantes.
+   IMPRESIÓN Y PDF: sin navbar ni botones flotantes
    ═══════════════════════════════════════════════════════════════ */
 
 @media print {
-  .reveal {
-    opacity: 1 !important;
-    translate: none !important;
-    transition: none !important;
-  }
   [data-print='hide'] {
     display: none !important;
   }
   main {
     padding-top: 0 !important;
-  }
-  .count-anim {
-    display: none !important;
-  }
-  .count-final {
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    overflow: visible !important;
-    clip: auto !important;
-    clip-path: none !important;
-    white-space: normal !important;
   }
 }
 
@@ -730,10 +579,6 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
-    opacity: 1;
-    translate: none;
-  }
 }
 
 /* Más contraste: el texto secundario pasa a principal y los bordes se marcan */
@@ -750,12 +595,9 @@
    tarjetas y botones necesitan un borde real para seguir delimitados. */
 @media (forced-colors: active) {
   .card,
-  .card-muted,
   .btn,
   .btn-outline,
-  .chip,
-  .tag,
-  .status-pill {
+  .chip {
     border: 1px solid CanvasText;
   }
   .chip[aria-pressed='true'] {

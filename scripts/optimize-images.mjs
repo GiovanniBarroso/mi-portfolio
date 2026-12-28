@@ -5,7 +5,7 @@
 //   pnpm images:optimize ruta/captura.png → procesa ficheros concretos
 //
 // Cada captura se recorta a 3:2 (el formato de tarjetas y detalle), se
-// redimensiona a 1280×853 y se guarda como WebP en public/resources con el
+// redimensiona a 1920×1280 y se guarda como WebP en public/resources con el
 // mismo nombre. Los metadatos (EXIF, GPS, perfil de cámara) se eliminan
 // siempre: una foto de móvil puede llevar la ubicación exacta donde se hizo.
 // El original no se borra; si estaba en public/resources, bórralo a mano
@@ -16,8 +16,8 @@ import { basename, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const OUT_DIR = fileURLToPath(new URL('../public/resources/', import.meta.url))
-const WIDTH = 1280
-const HEIGHT = 853
+const WIDTH = 1920
+const HEIGHT = 1280
 const QUALITY = 80
 
 const args = process.argv.slice(2)

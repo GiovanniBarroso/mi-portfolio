@@ -1,100 +1,59 @@
 <template>
-  <article class="card card-interactive group relative flex h-full flex-col overflow-hidden">
-    <!-- Miniatura. Ratio fijo + width/height reales: la rejilla no salta
-         mientras cargan las imágenes. -->
-    <div class="relative aspect-[16/10] shrink-0 overflow-hidden border-b border-hair bg-surface-2">
-      <img
-        :src="projectImage(project)"
-        alt=""
-        width="1280"
-        height="853"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
-      />
-      <StatusPill :project="project" class="absolute left-3 top-3" />
-    </div>
+  <article class="group relative flex h-full flex-col">
+    <ProjectShot
+      :project="project"
+      :eager="eager"
+      :with-mobile="large"
+      class="transition-opacity duration-200 group-hover:opacity-90"
+    />
 
-    <div class="flex flex-1 flex-col p-5">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
-        {{ project.type }}<template v-if="project.team"> · {{ project.team }}</template>
-      </p>
-
-      <component :is="headingTag" class="mt-1.5 text-base font-semibold leading-snug text-fg">
-        <!-- Enlace extendido: toda la tarjeta lleva al detalle mediante el
-             ::after del título, sin anidar enlaces dentro de enlaces. -->
-        <RouterLink
-          :to="projectPath(project)"
-          class="transition-colors duration-200 after:absolute after:inset-0 after:content-[''] group-hover:text-accent-text"
+    <div
+      class="mt-6 flex flex-1 flex-col"
+      :class="large && 'lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-x-16'"
+    >
+      <div>
+        <component
+          :is="headingTag"
+          class="font-bold text-fg [font-stretch:114%]"
+          :class="large ? 'text-fluid-xl' : 'text-fluid-lg'"
         >
-          {{ project.title }}
-        </RouterLink>
-      </component>
+          <!-- Enlace extendido: toda la tarjeta lleva al detalle -->
+          <RouterLink
+            :to="projectPath(project)"
+            class="decoration-accent decoration-2 underline-offset-[0.2em] after:absolute after:inset-0 after:content-[''] group-hover:underline"
+          >
+            {{ project.title }}
+          </RouterLink>
+        </component>
+        <p class="measure mt-3 leading-relaxed text-fg-muted" :class="large && 'text-fluid-base'">
+          {{ project.summary }}
+        </p>
+        <p class="mt-3 text-sm text-fg-subtle">{{ project.techs.slice(0, 5).join(', ') }}</p>
+      </div>
 
-      <p class="mt-2 line-clamp-3 text-[13px] leading-relaxed text-fg-muted">
-        {{ project.summary }}
-      </p>
-
-      <TechTags
-        :techs="project.techs"
-        :max="3"
-        :label="`Tecnologías de ${project.title}`"
-        class="mb-5 mt-4"
-      />
-
-      <!-- Acciones. z-base las deja por encima del enlace extendido. -->
-      <div class="mt-auto flex items-center gap-2 border-t border-hair pt-4">
-        <a
-          v-if="project.demoUrl"
-          :href="project.demoUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline btn-sm relative z-base"
-        >
-          <AppIcon name="external" :size="3.5" :stroke-width="2" />
-          Demo
-          <span class="sr-only">de {{ project.title }} (abre en una pestaña nueva)</span>
-        </a>
-        <a
-          v-if="project.repoUrl"
-          :href="project.repoUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline btn-sm relative z-base"
-        >
-          <AppIcon name="github" :size="3.5" />
-          Código
-          <span class="sr-only">de {{ project.title }} (abre en una pestaña nueva)</span>
-        </a>
-        <span
-          class="ml-auto inline-flex min-h-9 items-center gap-1 text-[13px] pointer-coarse:min-h-11 font-medium text-fg-muted transition-colors duration-200 group-hover:text-accent-text"
-          aria-hidden="true"
-        >
-          Detalles
-          <AppIcon
-            name="arrow-right"
-            :size="3.5"
-            class="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
-          />
-        </span>
+      <div class="mt-5" :class="large && 'lg:mt-1'">
+        <ProjectPlatforms v-if="project.platforms" :platforms="project.platforms" />
+        <ProjectStatus v-else :project="project" />
       </div>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import AppIcon from '@/components/common/AppIcon.vue'
-import StatusPill from '@/components/common/StatusPill.vue'
-import TechTags from '@/components/common/TechTags.vue'
+import ProjectPlatforms from '@/components/common/ProjectPlatforms.vue'
+import ProjectShot from '@/components/common/ProjectShot.vue'
+import ProjectStatus from '@/components/common/ProjectStatus.vue'
 import type { Project } from '@/types/portfolio'
-import { projectImage, projectPath } from '@/utils/project'
+import { projectPath } from '@/utils/project'
 
 withDefaults(
   defineProps<{
     project: Project
-    /** Nivel del titular según dónde se pinte la tarjeta */
+    /** A todo el ancho, con la captura de móvil y el texto en dos columnas */
+    large?: boolean
+    eager?: boolean
     headingTag?: 'h2' | 'h3'
   }>(),
-  { headingTag: 'h3' }
+  { large: false, eager: false, headingTag: 'h3' }
 )
 </script>

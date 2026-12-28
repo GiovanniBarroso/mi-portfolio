@@ -1,4 +1,3 @@
-import type { IconName } from '../components/common/icons'
 import type { Project, ProjectStatus } from '../types/portfolio'
 import { FEATURED_SLUGS, projects } from '../data/projects'
 import { asset } from './asset'
@@ -13,11 +12,9 @@ export const featuredProjects: Project[] = FEATURED_SLUGS.map(getProject).filter
   (p): p is Project => Boolean(p)
 )
 
-export const isFeatured = (p: Project): boolean =>
-  (FEATURED_SLUGS as readonly string[]).includes(p.slug)
-
 export const projectPath = (p: Pick<Project, 'slug'>): string => `/projects/${p.slug}`
-export const projectImage = (p: Pick<Project, 'image'>): string => asset(`resources/${p.image}`)
+/** Ruta pública de una captura de `public/resources/`. */
+export const resource = (file: string): string => asset(`resources/${file}`)
 export const projectOgImage = (p: Pick<Project, 'slug'>): string => `/og/${p.slug}.jpg`
 
 export function projectStatus(p: Project): ProjectStatus {
@@ -27,14 +24,14 @@ export function projectStatus(p: Project): ProjectStatus {
   return 'private'
 }
 
-type StatusMeta = { label: string; dot: string; icon?: IconName }
+type StatusMeta = { label: string; dot: string }
 
 /** Etiqueta y color de cada estado. El color va en el punto, nunca en el texto. */
 export const STATUS_META: Record<ProjectStatus, StatusMeta> = {
   production: { label: 'En producción', dot: 'bg-ok' },
-  'open-source': { label: 'Código abierto', dot: 'bg-violet2' },
-  private: { label: 'Privado', dot: 'bg-fg-subtle', icon: 'lock' },
-  'not-deployed': { label: 'No desplegado', dot: 'bg-warn' },
+  'open-source': { label: 'Código abierto', dot: 'bg-accent' },
+  private: { label: 'Privado', dot: 'bg-fg-subtle' },
+  personal: { label: 'Uso propio', dot: 'bg-fg-subtle' },
 }
 
 /** Anterior y siguiente en el orden de la lista, con vuelta al principio. */

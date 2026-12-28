@@ -1,59 +1,29 @@
 <template>
-  <div
-    v-reveal
-    class="relative overflow-hidden rounded-3xl border border-hair bg-surface px-6 py-16 text-center sm:px-12"
-  >
-    <div aria-hidden="true" class="dot-grid pointer-events-none absolute inset-0 opacity-40" />
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,var(--accent-soft),transparent)]"
-    />
-
-    <div class="relative">
-      <p class="eyebrow justify-center">
-        <span aria-hidden="true" class="h-px w-6 bg-current opacity-60" />
-        {{ eyebrow }}
-      </p>
-      <h2 :id="titleId" class="mt-4 text-fluid-xl font-bold tracking-tight text-fg">
-        {{ title }}
-      </h2>
-      <p class="measure mx-auto mt-4 text-fluid-sm leading-relaxed text-fg-muted">
-        <slot>
-          Si tienes un producto en mente o buscas a alguien que se encargue del front y del back,
-          escríbeme. Respondo en {{ site.responseTime }}.
-        </slot>
-      </p>
-      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-        <RouterLink to="/contact" class="btn btn-lg">
-          <AppIcon name="mail" :size="4" />
-          Escríbeme
-        </RouterLink>
-        <RouterLink v-if="secondary" :to="secondary.to" class="btn-outline btn-lg">
-          {{ secondary.label }}
-        </RouterLink>
+  <section class="border-t border-hair" :aria-labelledby="titleId">
+    <div class="shell grid gap-8 py-[clamp(4rem,9vw,7.5rem)] lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <div>
+        <h2 :id="titleId" class="text-fluid-2xl font-bold text-fg">{{ title }}</h2>
+        <p class="measure mt-5 text-fluid-base leading-relaxed text-fg-muted">
+          <slot>
+            Busco equipo o proyecto donde encargarme de un producto entero. Respondo en
+            {{ site.responseTime }}.
+          </slot>
+        </p>
+      </div>
+      <div class="flex flex-col items-start gap-4 lg:items-end">
+        <RouterLink to="/contact" class="btn btn-lg">Escríbeme</RouterLink>
+        <a :href="`mailto:${site.email}`" class="link break-all">{{ site.email }}</a>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import AppIcon from '@/components/common/AppIcon.vue'
 import { site } from '@/data/site'
-import { vReveal } from '@/directives/reveal'
 
-/** Bloque de llamada a la acción que cierra Home, About y cada proyecto. */
-withDefaults(
-  defineProps<{
-    title?: string
-    eyebrow?: string
-    titleId?: string
-    secondary?: { to: string; label: string } | null
-  }>(),
-  {
-    title: 'Abierto a nuevos proyectos',
-    eyebrow: '¿Hablamos?',
-    titleId: undefined,
-    secondary: () => ({ to: '/about', label: 'Conóceme mejor' }),
-  }
-)
+/** Llamada a la acción que cierra la portada, Sobre mí y cada proyecto. */
+withDefaults(defineProps<{ title?: string; titleId?: string }>(), {
+  title: '¿Hablamos?',
+  titleId: 'cta-title',
+})
 </script>

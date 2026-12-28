@@ -9,7 +9,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'frontend',
     name: 'Frontend',
-    icon: 'sparkles',
     items: [
       'TypeScript',
       'Vue 3',
@@ -28,7 +27,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'backend',
     name: 'Backend y datos',
-    icon: 'server',
     items: [
       'Node.js (Express)',
       'NestJS',
@@ -48,13 +46,11 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'mobile',
     name: 'Móvil nativo',
-    icon: 'phone',
     items: ['Kotlin', 'Jetpack Compose', 'Wear OS', 'SwiftUI', 'MediaPipe'],
   },
   {
     id: 'devops',
     name: 'Herramientas y DevOps',
-    icon: 'sliders',
     items: [
       'Git',
       'GitHub Actions',
@@ -74,7 +70,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'testing',
     name: 'Testing y calidad',
-    icon: 'beaker',
     items: [
       'Vitest',
       'Jest (E2E Nest)',

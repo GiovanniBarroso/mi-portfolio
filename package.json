@@ -25,6 +25,7 @@
     "typecheck": "vue-tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
+    "capture": "node scripts/capture.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
     "prepare": "husky",
     "ci:check": "pnpm lint && pnpm format:check && pnpm test && pnpm build",

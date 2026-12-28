@@ -48,7 +48,7 @@ export const PAGES = {
   home: {
     path: '/',
     description:
-      'Giovanni Barroso, desarrollador full-stack en Sevilla. Productos web con Vue, React, TypeScript y Supabase: de la base de datos a una interfaz rápida y accesible.',
+      'Giovanni Barroso, desarrollador full-stack en Sevilla. Productos web y móviles con TypeScript, React, Vue y Supabase, de la base de datos a la pantalla.',
     kind: 'profile',
     priority: 1,
   },
@@ -63,7 +63,8 @@ export const PAGES = {
   projects: {
     path: '/projects',
     title: 'Proyectos',
-    description: `${projects.length} proyectos: una app de entreno en web y Android (iOS en camino), un e-commerce con Stripe en producción, una app de escritorio e infraestructura.`,
+    description:
+      'MyBalance, una app de entreno en web, Android e iOS; Cosas D Casa, una tienda online con Stripe, y el resto de lo que he construido.',
     priority: 0.9,
   },
   skills: {

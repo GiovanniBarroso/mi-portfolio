@@ -23,8 +23,8 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: '#09090b',
-        theme_color: '#09090b',
+        background_color: '#151513',
+        theme_color: '#151513',
         categories: ['portfolio', 'developer'],
         icons: [
           { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -46,7 +46,6 @@ export default defineConfig({
         // se guardan cuando se ven por primera vez; antes se precacheaban
         // 1,8 MB de capturas en la primera visita, se vieran o no.
         globPatterns: ['**/*.{js,css,ico,woff2}', 'index.html'],
-        globIgnores: ['**/InterVariable-Italic.woff2'],
         navigateFallback: '/index.html',
         // Ficheros reales que no deben acabar sirviendo la SPA
         navigateFallbackDenylist: [/\.(xml|txt|webmanifest|png|jpe?g|webp)$/],
