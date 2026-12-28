@@ -14,7 +14,10 @@
       ref="navRef"
       aria-label="Navegación principal"
       class="pointer-events-auto border-b transition-[background-color,border-color] duration-200"
-      :class="elevated || open ? 'border-hair bg-bg' : 'border-transparent bg-transparent'"
+      :class="[
+        onHero ? 'on-accent' : 'bg-bg',
+        elevated || open ? 'border-hair' : 'border-transparent',
+      ]"
     >
       <div class="shell flex h-[var(--nav-h)] items-center justify-between gap-2">
         <!-- Marca -->
@@ -105,7 +108,7 @@
 import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
-import { useTheme } from '@/plugins/theme'
+import { setHeroBar, useTheme } from '@/plugins/theme'
 import { navLinks } from '@/data/navLinks'
 import { site } from '@/data/site'
 
@@ -117,6 +120,9 @@ const navRef = ref<HTMLElement | null>(null)
 const burgerRef = ref<HTMLButtonElement | null>(null)
 const open = ref(false)
 const elevated = ref(false)
+/** El navbar está sobre la portada: se tiñe de albero con ella. */
+const overHero = ref(route.path === '/')
+const onHero = computed(() => overHero.value && !open.value)
 const isDark = computed(() => theme.value === 'dark')
 
 const isActive = (path: string) =>
@@ -138,6 +144,11 @@ const onToggleTheme = (e: MouseEvent) => {
 
 const onScroll = () => {
   elevated.value = window.scrollY > 12
+  const hero = document.querySelector<HTMLElement>('[data-hero]')
+  const navHeight = navRef.value?.offsetHeight ?? 0
+  // Sin portada en el DOM todavía (página entrando) manda la ruta
+  overHero.value =
+    route.path === '/' && (!hero || hero.getBoundingClientRect().bottom > navHeight / 2)
 }
 
 const onKeydown = (e: KeyboardEvent) => {
@@ -173,6 +184,10 @@ function setBackgroundInert(value: boolean) {
 
 // Cerrar al navegar (por ejemplo, con el botón atrás del navegador)
 watch(() => route.fullPath, close)
+watch(() => route.path, onScroll, { flush: 'post' })
+
+// La barra del navegador móvil continúa el color del navbar
+watch(onHero, setHeroBar, { immediate: true })
 
 watch(open, async (isOpen) => {
   document.body.style.overflow = isOpen ? 'hidden' : ''

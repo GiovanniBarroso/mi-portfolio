@@ -20,6 +20,9 @@ export type Theme = 'light' | 'dark'
 const STORAGE_KEY = 'theme'
 const THEME_COLOR: Record<Theme, string> = { light: '#ffffff', dark: '#151513' }
 
+/** El albero de la portada (`--accent-field` en main.css) */
+const HERO_COLOR = '#f2b632'
+
 const media = () => window.matchMedia('(prefers-color-scheme: dark)')
 const systemTheme = (): Theme => (media().matches ? 'dark' : 'light')
 
@@ -35,16 +38,29 @@ function readStored(): Theme | null {
 
 const current = ref<Theme>('light')
 
+let heroBar = false
+
+/** La barra del navegador sigue al tema elegido y, sobre la portada, al albero. */
+function paintBrowserBar(): void {
+  const color = heroBar ? HERO_COLOR : THEME_COLOR[current.value]
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((m) => (m.content = color))
+}
+
+/** Lo llama el navbar cuando entra o sale de la portada. */
+export function setHeroBar(value: boolean): void {
+  heroBar = value
+  paintBrowserBar()
+}
+
 function apply(theme: Theme): void {
   const root = document.documentElement
   root.classList.toggle('dark', theme === 'dark')
   root.classList.toggle('light', theme === 'light')
   root.style.colorScheme = theme
-  // La barra del navegador sigue al tema elegido, no sólo al del sistema
-  document
-    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-    .forEach((m) => (m.content = THEME_COLOR[theme]))
   current.value = theme
+  paintBrowserBar()
 }
 
 /** Sincroniza el estado con lo que ya aplicó index.html y escucha al sistema. */

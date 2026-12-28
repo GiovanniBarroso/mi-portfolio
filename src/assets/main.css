@@ -36,6 +36,8 @@
   --accent-text: #7a5000;
   --accent-solid: #f2b632;
   --accent-on: #1c1503;
+  /* El albero como fondo a sangre: no cambia dentro de .on-accent */
+  --accent-field: #f2b632;
   --accent-soft: rgb(242 182 50 / 0.18);
   --accent-ring: rgb(200 140 10 / 0.45);
 
@@ -86,6 +88,35 @@
 
   --elev-md: 0 4px 16px -4px rgb(0 0 0 / 0.5);
   --elev-lg: 0 18px 44px -16px rgb(0 0 0 / 0.8);
+}
+
+/* ── Sobre el albero ──
+   Dentro de `.on-accent` los tokens pasan a tinta oscura, así que botones,
+   enlaces y foco sirven igual en la portada, en ambos temas. */
+.on-accent {
+  color-scheme: light;
+
+  --bg: var(--accent-field);
+  --surface: transparent;
+  --surface-2: rgb(28 21 3 / 0.1);
+  --surface-hover: rgb(28 21 3 / 0.1);
+  --border: rgb(28 21 3 / 0.2);
+  --border-strong: #1c1503;
+
+  --fg: #1c1503;
+  --fg-muted: #3d2f08;
+  --fg-subtle: #4a3a0e;
+
+  --accent: #1c1503;
+  --accent-text: #1c1503;
+  --accent-solid: #1c1503;
+  --accent-on: #fffaf0;
+  --btn-hover-mix: #fffaf0;
+
+  --ok: #14713a;
+
+  background-color: var(--accent-field);
+  color: var(--fg);
 }
 
 /* Las utilidades de Tailwind apuntan a los tokens: `bg-surface`,
@@ -333,7 +364,7 @@
     border: 1px solid transparent;
   }
   .btn:hover {
-    background: color-mix(in oklab, var(--accent-solid) 88%, var(--fg));
+    background: color-mix(in oklab, var(--accent-solid) 88%, var(--btn-hover-mix, var(--fg)));
   }
 
   .btn-outline {

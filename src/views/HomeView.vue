@@ -1,37 +1,43 @@
 <template>
   <div>
+    <!-- Portada: el albero a sangre, por debajo del navbar (que se tiñe igual) -->
     <section
-      class="shell grid items-end gap-x-14 gap-y-10 pb-16 pt-14 md:grid-cols-[1fr_auto] lg:pb-20 lg:pt-20"
+      data-hero
+      class="on-accent -mt-[var(--nav-h)] overflow-hidden pb-14 pt-[calc(var(--nav-h)+1.5rem)] lg:pb-20 lg:pt-[calc(var(--nav-h)+3rem)]"
     >
-      <div>
-        <h1 class="max-w-[17ch] text-fluid-3xl font-bold leading-[1.04] text-fg">
-          Hago productos web y móviles, de la base de datos a la pantalla.
-        </h1>
-        <p class="measure mt-7 text-fluid-base leading-relaxed text-fg-muted">
-          Soy {{ site.name }}, desarrollador <span class="whitespace-nowrap">full-stack</span> en
-          {{ site.city }}. Ahora construyo MyBalance, una app de entreno para web, Android e iOS.
-        </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <RouterLink to="/projects" class="btn btn-lg">Ver proyectos</RouterLink>
-          <RouterLink to="/contact" class="btn-outline btn-lg">Escríbeme</RouterLink>
+      <div class="shell grid items-center gap-x-10 gap-y-5 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          <h1 class="hero-title text-fg">De la base <br />de datos a <br />la pantalla.</h1>
+          <div class="mt-6 flex items-center gap-4 lg:mt-9 lg:gap-6">
+            <img
+              :src="asset('profile.jpg')"
+              alt="Giovanni Barroso sonriendo, al aire libre"
+              width="512"
+              height="512"
+              decoding="async"
+              class="h-20 w-20 shrink-0 rounded-full object-cover object-top lg:h-28 lg:w-28"
+            />
+            <p class="max-w-[34ch] text-fluid-base leading-snug text-fg lg:leading-normal">
+              Soy {{ site.firstName }}, desarrollador
+              <span class="whitespace-nowrap">full-stack</span> en {{ site.city }}. Hago productos
+              web y móviles enteros.
+            </p>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-3 sm:flex lg:mt-9">
+            <RouterLink to="/projects" class="btn btn-lg max-sm:px-3">Ver proyectos</RouterLink>
+            <RouterLink to="/contact" class="btn-outline btn-lg max-sm:px-3">Escríbeme</RouterLink>
+          </div>
+          <Availability detail class="mt-5" />
         </div>
-        <Availability detail class="mt-7" />
+        <LayerStack />
       </div>
-      <img
-        :src="asset('profile.jpg')"
-        alt="Giovanni Barroso sonriendo, al aire libre"
-        width="512"
-        height="512"
-        decoding="async"
-        class="order-first w-28 rounded-xl border-b-8 border-accent object-cover md:order-none md:w-56 lg:w-72"
-      />
     </section>
 
-    <section class="shell pb-[clamp(4rem,8vw,7rem)]" aria-labelledby="work-title">
+    <section class="shell py-[clamp(3.5rem,8vw,7rem)]" aria-labelledby="work-title">
       <h2 id="work-title" class="sr-only">Proyectos destacados</h2>
       <ul class="space-y-[clamp(4rem,9vw,7rem)]">
-        <li v-for="(p, i) in featuredProjects" :key="p.slug">
-          <ProjectCard :project="p" large :eager="i === 0" />
+        <li v-for="p in featuredProjects" :key="p.slug">
+          <ProjectCard :project="p" large />
         </li>
       </ul>
       <p class="mt-16">
@@ -70,6 +76,7 @@
 import Availability from '@/components/common/Availability.vue'
 import CtaPanel from '@/components/common/CtaPanel.vue'
 import ProjectCard from '@/components/common/ProjectCard.vue'
+import LayerStack from '@/components/home/LayerStack.vue'
 import { site } from '@/data/site'
 import { featuredProjects } from '@/utils/project'
 import { asset } from '@/utils/asset'
@@ -85,3 +92,21 @@ const stack = [
   { area: 'Entrega', text: 'Vitest, GitHub Actions, Docker, Vercel, Sentry' },
 ]
 </script>
+
+<style scoped>
+/* Tres líneas fijas: el tamaño sale del ancho para que llenen la pantalla
+   en cualquier móvil sin partir palabras */
+.hero-title {
+  font-size: clamp(2.5rem, 15.8vw, 5.5rem);
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: nowrap;
+}
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: clamp(4.5rem, 7.4vw, 6.5rem);
+  }
+}
+</style>
