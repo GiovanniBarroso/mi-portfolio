@@ -24,11 +24,11 @@ describe('plugin de páginas estáticas', () => {
   it('el sitemap lista todas las páginas indexables', () => {
     const xml = sitemapXml(indexablePages(), '2026-01-01')
     expect(xml.match(/<url>/g)).toHaveLength(indexablePages().length)
-    expect(xml).toContain('<loc>https://giovannibarroso.com/projects/mybalance</loc>')
+    expect(xml).toContain('<loc>https://giovannibarroso.dev/projects/mybalance</loc>')
     expect(xml).not.toContain('/404')
   })
 
   it('robots.txt apunta al sitemap', () => {
-    expect(robotsTxt()).toContain('Sitemap: https://giovannibarroso.com/sitemap.xml')
+    expect(robotsTxt()).toContain('Sitemap: https://giovannibarroso.dev/sitemap.xml')
   })
 })

@@ -32,12 +32,12 @@ describe('SEO por página', () => {
   it('canonical, og:url e imagen son absolutos', () => {
     const tags = headTags(projectSeo(projects[0]))
     expect(tags.link).toEqual([
-      { rel: 'canonical', href: `https://giovannibarroso.com/projects/${projects[0].slug}` },
+      { rel: 'canonical', href: `https://giovannibarroso.dev/projects/${projects[0].slug}` },
     ])
     expect(meta(projectSeo(projects[0]), 'og:image')).toBe(
-      `https://giovannibarroso.com/og/${projects[0].slug}.jpg`
+      `https://giovannibarroso.dev/og/${projects[0].slug}.jpg`
     )
-    expect(meta(PAGES.home, 'og:image')).toBe('https://giovannibarroso.com/og/default.jpg')
+    expect(meta(PAGES.home, 'og:image')).toBe('https://giovannibarroso.dev/og/default.jpg')
   })
 
   it('la 404 no se indexa ni declara canonical', () => {

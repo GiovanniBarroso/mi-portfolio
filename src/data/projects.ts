@@ -101,7 +101,7 @@ export const projects: Project[] = [
     ],
     techs: ['Vue 3', 'TypeScript', 'Tailwind CSS v4', 'Vite 7', 'Vitest', 'PWA', 'Unhead'],
     image: 'mi-portfolio.webp',
-    demoUrl: 'https://giovannibarroso.com',
+    demoUrl: 'https://giovannibarroso.dev',
     repoUrl: 'https://github.com/GiovanniBarroso/mi-portfolio',
   },
   {

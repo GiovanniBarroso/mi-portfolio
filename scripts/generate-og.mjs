@@ -41,7 +41,7 @@ const personHtml = (j) => `<!doctype html><html><head><style>${base}
   p { position: absolute; left: 72px; bottom: 100px; font-size: 28px; }
   img { position: absolute; right: 72px; top: 72px; width: 320px; height: 320px; border-radius: 16px; }
   </style></head><body><h1>${esc(j.title)}</h1><p>${esc(j.summary)}</p>
-  <img src="${dataUri('profile.jpg', 'jpeg')}"><div class="foot">giovannibarroso.com</div></body></html>`
+  <img src="${dataUri('profile.jpg', 'jpeg')}"><div class="foot">giovannibarroso.dev</div></body></html>`
 
 // Con captura: texto a la izquierda y la web real a la derecha. Sin ella, sólo texto.
 const projectHtml = (j) => `<!doctype html><html><head><style>${base}

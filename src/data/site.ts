@@ -9,7 +9,7 @@ export const site = {
   role: 'Desarrollador Full-Stack',
   city: 'Sevilla',
   country: 'España',
-  url: 'https://giovannibarroso.com',
+  url: 'https://giovannibarroso.dev',
   email: 'giovanni.baralv@gmail.com',
   repoUrl: 'https://github.com/GiovanniBarroso/mi-portfolio',
   /** Modalidad de trabajo que se acepta */

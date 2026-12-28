@@ -1,6 +1,6 @@
 # Portfolio — Giovanni Barroso
 
-Portfolio personal desarrollado con **Vue 3 + TypeScript + Tailwind CSS 4**, desplegado en [giovannibarroso.com](https://giovannibarroso.com).
+Portfolio personal desarrollado con **Vue 3 + TypeScript + Tailwind CSS 4**, desplegado en [giovannibarroso.dev](https://giovannibarroso.dev).
 
 [![CI](https://github.com/GiovanniBarroso/mi-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/GiovanniBarroso/mi-portfolio/actions/workflows/ci.yml)
 
@@ -95,4 +95,4 @@ Husky + lint-staged formatean y lintan automáticamente los ficheros de cada com
 
 ## Despliegue
 
-GitHub Actions: cada PR y cada push a `main` pasan por `ci.yml` (lint, formato, tests, typecheck y build). `deploy.yml` reutiliza ese mismo workflow como puerta y sólo si pasa publica la build en GitHub Pages con el dominio `giovannibarroso.com`. Dependabot propone actualizaciones de dependencias y de actions una vez al mes.
+GitHub Actions: cada PR y cada push a `main` pasan por `ci.yml` (lint, formato, tests, typecheck y build). `deploy.yml` reutiliza ese mismo workflow como puerta y sólo si pasa publica la build en GitHub Pages con el dominio `giovannibarroso.dev`. Dependabot propone actualizaciones de dependencias y de actions una vez al mes.

@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "description": "Portfolio personal de Giovanni Barroso — Vue 3, TypeScript y Tailwind CSS 4.",
-  "homepage": "https://giovannibarroso.com",
+  "homepage": "https://giovannibarroso.dev",
   "repository": {
     "type": "git",
     "url": "https://github.com/GiovanniBarroso/mi-portfolio"
